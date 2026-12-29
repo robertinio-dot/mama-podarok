@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Мамочка, ты у меня самая лучшая ❤️</title>
   <style>
-    /* ===== БАЗОВЫЕ СТИЛИ ===== */
+    /* ===== СБРОС ===== */
     * {
       margin: 0;
       padding: 0;
@@ -13,17 +13,22 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
-      font-family: 'Georgia', 'Times New Roman', serif;
-      min-height: 100vh;
-      background: radial-gradient(ellipse at top, #1b2d52 0%, #0d172a 50%, #060b16 100%);
-      color: #fff;
+    html, body {
+      min-height: 100%;
       overflow-x: hidden;
-      position: relative;
-      line-height: 1.6;
     }
 
-    /* ===== ЗВЁЗДЫ НА ФОНЕ ===== */
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: radial-gradient(ellipse at top, #1e3460 0%, #0f1c38 45%, #070d1c 100%);
+      color: #fff;
+      position: relative;
+      line-height: 1.65;
+      min-height: 100vh;
+      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><text y='20' font-size='20'>❄</text></svg>") 12 12, auto;
+    }
+
+    /* ===== ЗВЁЗДЫ ===== */
     body::before {
       content: '';
       position: fixed;
@@ -55,16 +60,55 @@
       color: #fff;
       pointer-events: none;
       z-index: 1;
-      animation: fall linear infinite;
-      text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+      user-select: none;
     }
 
     @keyframes fall {
       0% { transform: translateY(-10vh) translateX(0) rotate(0deg); }
-      100% { transform: translateY(110vh) translateX(40px) rotate(360deg); }
+      50% { transform: translateY(50vh) translateX(25px) rotate(180deg); }
+      100% { transform: translateY(110vh) translateX(-25px) rotate(360deg); }
     }
 
-    /* ===== ЭКРАНЫ / РАЗДЕЛЫ ===== */
+    /* ===== ЛЕТЯЩИЕ ИСКРЫ ===== */
+    .sparkle {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffd700;
+      box-shadow: 0 0 12px #ffd700, 0 0 24px #ffaa00;
+      pointer-events: none;
+      z-index: 1;
+      animation: sparkleFloat 8s ease-in-out infinite;
+    }
+
+    @keyframes sparkleFloat {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+      50% { transform: translateY(-40px) scale(1.6); opacity: 1; }
+    }
+
+    /* ===== ПРОГРЕСС-ИНДИКАТОР ===== */
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      z-index: 99;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, #ffd700, #ff8fab, #ffd700);
+      box-shadow: 0 0 12px #ffd700;
+      transition: width 0.5s ease;
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* ===== ЭКРАНЫ ===== */
     .screen {
       position: relative;
       z-index: 2;
@@ -73,7 +117,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 30px 20px 50px;
+      padding: 60px 20px 70px;
       text-align: center;
       animation: screenFadeIn 0.7s ease;
     }
@@ -83,16 +127,23 @@
     }
 
     @keyframes screenFadeIn {
-      0% { opacity: 0; transform: translateY(20px); }
+      0% { opacity: 0; transform: translateY(24px); }
       100% { opacity: 1; transform: translateY(0); }
     }
 
     /* ===== ЁЛКА ===== */
     .tree {
       position: relative;
-      width: 180px;
-      height: 250px;
-      margin-bottom: 25px;
+      width: 200px;
+      height: 280px;
+      margin-bottom: 30px;
+      animation: treeSway 6s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    @keyframes treeSway {
+      0%, 100% { transform: rotate(-1deg); }
+      50% { transform: rotate(1deg); }
     }
 
     .tree-layer {
@@ -101,35 +152,38 @@
       transform: translateX(-50%);
       width: 0;
       height: 0;
-      border-left: 65px solid transparent;
-      border-right: 65px solid transparent;
-      border-bottom: 90px solid #185c2c;
-      filter: drop-shadow(0 0 12px rgba(40, 220, 110, 0.55));
+      border-left: 70px solid transparent;
+      border-right: 70px solid transparent;
+      border-bottom: 95px solid #1a6b34;
+      filter: drop-shadow(0 0 14px rgba(45, 230, 120, 0.6));
       animation: glowTree 3s ease-in-out infinite alternate;
     }
 
     .tree-layer:nth-child(2) {
-      top: 15px;
-      border-left-width: 50px;
-      border-right-width: 50px;
-      border-bottom-width: 80px;
+      top: 18px;
+      border-left-width: 55px;
+      border-right-width: 55px;
+      border-bottom-width: 85px;
+      border-bottom-color: #1e7a3c;
     }
     .tree-layer:nth-child(3) {
-      top: 75px;
-      border-left-width: 65px;
-      border-right-width: 65px;
-      border-bottom-width: 95px;
+      top: 80px;
+      border-left-width: 70px;
+      border-right-width: 70px;
+      border-bottom-width: 100px;
+      border-bottom-color: #22863f;
     }
     .tree-layer:nth-child(4) {
-      top: 145px;
-      border-left-width: 80px;
-      border-right-width: 80px;
-      border-bottom-width: 105px;
+      top: 150px;
+      border-left-width: 86px;
+      border-right-width: 86px;
+      border-bottom-width: 115px;
+      border-bottom-color: #279344;
     }
 
     @keyframes glowTree {
-      0% { filter: drop-shadow(0 0 8px rgba(40, 220, 110, 0.4)); }
-      100% { filter: drop-shadow(0 0 22px rgba(40, 220, 110, 0.85)); }
+      0% { filter: drop-shadow(0 0 8px rgba(45, 230, 120, 0.4)); }
+      100% { filter: drop-shadow(0 0 26px rgba(45, 230, 120, 0.9)); }
     }
 
     .tree-trunk {
@@ -137,63 +191,71 @@
       bottom: 0;
       left: 50%;
       transform: translateX(-50%);
-      width: 18px;
-      height: 35px;
+      width: 20px;
+      height: 38px;
       background: linear-gradient(to right, #4a2c14, #7a4a24, #4a2c14);
       border-radius: 3px;
     }
 
     .tree-star {
       position: absolute;
-      top: -8px;
+      top: -12px;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 28px;
+      font-size: 32px;
       color: #ffd700;
-      text-shadow: 0 0 15px #ffd700, 0 0 35px #ffaa00;
+      text-shadow: 0 0 15px #ffd700, 0 0 40px #ffaa00, 0 0 60px #ffaa00;
       animation: starPulse 2s ease-in-out infinite alternate;
       z-index: 3;
     }
 
     @keyframes starPulse {
-      0% { transform: translateX(-50%) scale(0.9); text-shadow: 0 0 10px #ffd700; }
-      100% { transform: translateX(-50%) scale(1.2); text-shadow: 0 0 25px #ffd700, 0 0 55px #ffaa00; }
+      0% { transform: translateX(-50%) scale(0.9); }
+      100% { transform: translateX(-50%) scale(1.25); }
     }
 
-    /* Игрушки на ёлке */
+    /* Игрушки с покачиванием */
     .ornament {
       position: absolute;
-      width: 12px;
-      height: 12px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
-      box-shadow: 0 0 10px currentColor;
-      animation: blinkOrn 2.5s ease-in-out infinite alternate;
+      box-shadow: 0 0 12px currentColor;
+      animation: blinkOrn 2.5s ease-in-out infinite alternate, swing 4s ease-in-out infinite;
+      transform-origin: top center;
     }
-    .ornament:nth-child(6) { top: 75px; left: 40%; background: #ff4d6d; color: #ff4d6d; }
-    .ornament:nth-child(7) { top: 110px; left: 60%; background: #ffd700; color: #ffd700; animation-delay: 0.5s; }
-    .ornament:nth-child(8) { top: 155px; left: 35%; background: #4dd0ff; color: #4dd0ff; animation-delay: 1s; }
-    .ornament:nth-child(9) { top: 185px; left: 62%; background: #ff8fab; color: #ff8fab; animation-delay: 1.5s; }
+    .ornament:nth-child(6)  { top: 80px;  left: 38%; background: #ff4d6d; color: #ff4d6d; }
+    .ornament:nth-child(7)  { top: 115px; left: 62%; background: #ffd700; color: #ffd700; animation-delay: 0.5s; }
+    .ornament:nth-child(8)  { top: 150px; left: 34%; background: #4dd0ff; color: #4dd0ff; animation-delay: 1s; }
+    .ornament:nth-child(9)  { top: 175px; left: 64%; background: #ff8fab; color: #ff8fab; animation-delay: 1.5s; }
+    .ornament:nth-child(10) { top: 210px; left: 40%; background: #a6ff00; color: #a6ff00; animation-delay: 0.8s; }
+    .ornament:nth-child(11) { top: 195px; left: 58%; background: #ffa500; color: #ffa500; animation-delay: 1.2s; }
 
     @keyframes blinkOrn {
-      0% { opacity: 0.6; transform: scale(0.9); }
+      0% { opacity: 0.55; transform: scale(0.9); }
       100% { opacity: 1; transform: scale(1.2); }
     }
 
-    /* ===== ТЕКСТ И ЗАГОЛОВКИ ===== */
+    @keyframes swing {
+      0%, 100% { transform: rotate(-8deg); }
+      50% { transform: rotate(8deg); }
+    }
+
+    /* ===== ЗАГОЛОВКИ ===== */
     h1 {
-      font-size: clamp(1.5rem, 5vw, 2.5rem);
+      font-size: clamp(1.5rem, 5.5vw, 2.6rem);
       font-weight: normal;
       line-height: 1.3;
       background: linear-gradient(90deg, #ffd700, #fff, #ffd700);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.45));
+      filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.5));
       margin-bottom: 15px;
     }
 
     h2 {
-      font-size: clamp(1.4rem, 4.5vw, 2rem);
+      font-size: clamp(1.3rem, 4.5vw, 2rem);
       color: #ffd700;
       text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
       margin-bottom: 20px;
@@ -218,25 +280,33 @@
       border: none;
       border-radius: 50px;
       cursor: pointer;
-      box-shadow: 0 0 22px rgba(255, 215, 0, 0.55), 0 5px 15px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 0 22px rgba(255, 215, 0, 0.6), 0 5px 15px rgba(0, 0, 0, 0.4);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
       margin: 8px 5px;
+      font-weight: bold;
+      letter-spacing: 0.3px;
     }
 
     .btn:hover, .btn:active {
       transform: scale(1.06);
-      box-shadow: 0 0 35px rgba(255, 215, 0, 0.85);
+      box-shadow: 0 0 40px rgba(255, 215, 0, 0.95), 0 5px 20px rgba(0, 0, 0, 0.5);
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.1);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.35);
       box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+      font-weight: normal;
+    }
+
+    .btn-small {
+      padding: 10px 22px;
+      font-size: 0.95rem;
     }
 
     .nav-row {
-      margin-top: 25px;
+      margin-top: 22px;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
@@ -249,9 +319,9 @@
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 215, 0, 0.3);
       border-radius: 22px;
-      padding: 26px 24px;
-      box-shadow: 0 0 35px rgba(255, 215, 0, 0.12), inset 0 0 20px rgba(255, 255, 255, 0.03);
-      backdrop-filter: blur(6px);
+      padding: 28px 26px;
+      box-shadow: 0 0 40px rgba(255, 215, 0, 0.12), inset 0 0 25px rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(8px);
       text-align: left;
     }
 
@@ -269,17 +339,38 @@
       font-size: 1.05rem;
     }
 
-    /* ===== 40 ПРИЧИН ===== */
+    /* ===== 50 ПРИЧИН ===== */
     .reasons-counter {
       font-size: 1rem;
       color: #ffd700;
-      margin-bottom: 15px;
+      margin-bottom: 12px;
       letter-spacing: 0.5px;
+      font-weight: bold;
+    }
+
+    .reason-progress {
+      width: 100%;
+      max-width: 480px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .reason-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ffd700, #ff8fab, #ffd700);
+      box-shadow: 0 0 15px #ffd700;
+      border-radius: 10px;
+      transition: width 0.5s ease;
     }
 
     .reason-box {
-      min-height: 130px;
-      max-width: 480px;
+      min-height: 140px;
+      max-width: 500px;
       width: 100%;
       display: flex;
       align-items: center;
@@ -287,20 +378,21 @@
       background: rgba(255, 255, 255, 0.07);
       border: 1px solid rgba(255, 215, 0, 0.35);
       border-radius: 20px;
-      padding: 22px 20px;
+      padding: 24px 22px;
       margin-bottom: 18px;
       box-shadow: 0 0 30px rgba(255, 215, 0, 0.15);
       font-size: 1.15rem;
       color: #fff;
       transition: opacity 0.3s ease;
+      text-align: center;
     }
 
     .reason-box.pop {
-      animation: reasonPop 0.45s ease;
+      animation: reasonPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     @keyframes reasonPop {
-      0% { transform: scale(0.9); opacity: 0.4; }
+      0% { transform: scale(0.85); opacity: 0.3; }
       100% { transform: scale(1); opacity: 1; }
     }
 
@@ -312,12 +404,12 @@
     }
 
     .gift-box {
-      width: 130px;
-      height: 120px;
+      width: 140px;
+      height: 130px;
       margin: 0 auto;
       position: relative;
-      transition: transform 0.3s ease;
-      filter: drop-shadow(0 0 25px rgba(255, 80, 120, 0.55));
+      transition: transform 0.4s ease;
+      filter: drop-shadow(0 0 28px rgba(255, 80, 120, 0.6));
     }
 
     .gift-box:hover {
@@ -330,29 +422,38 @@
 
     @keyframes giftShake {
       0%, 100% { transform: rotate(0deg) scale(1); }
-      25% { transform: rotate(-7deg) scale(1.05); }
-      75% { transform: rotate(7deg) scale(1.05); }
+      25% { transform: rotate(-9deg) scale(1.05); }
+      75% { transform: rotate(9deg) scale(1.05); }
+    }
+
+    .gift-box.opened .gift-lid {
+      animation: lidFly 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes lidFly {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-70px) rotate(-25deg); opacity: 0; }
     }
 
     .gift-body {
       position: absolute;
       bottom: 0;
-      width: 130px;
-      height: 85px;
+      width: 140px;
+      height: 90px;
       background: linear-gradient(135deg, #e63956, #b81d38);
       border-radius: 0 0 12px 12px;
-      box-shadow: inset 0 -8px 12px rgba(0, 0, 0, 0.2);
+      box-shadow: inset 0 -8px 14px rgba(0, 0, 0, 0.25);
     }
 
     .gift-lid {
       position: absolute;
       top: 12px;
-      left: -6px;
-      width: 142px;
-      height: 32px;
+      left: -7px;
+      width: 154px;
+      height: 36px;
       background: linear-gradient(135deg, #ff5c7c, #d6284b);
       border-radius: 8px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     }
 
     .gift-ribbon-v {
@@ -361,7 +462,7 @@
       transform: translateX(-50%);
       top: 12px;
       width: 18px;
-      height: 108px;
+      height: 112px;
       background: linear-gradient(to right, #ffd700, #ffe98a, #ffd700);
       border-radius: 4px;
       z-index: 2;
@@ -369,24 +470,24 @@
 
     .gift-bow {
       position: absolute;
-      top: -14px;
+      top: -16px;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 42px;
+      font-size: 46px;
       z-index: 3;
-      filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+      filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.9));
     }
 
     .surprise-message {
-      max-width: 480px;
+      max-width: 500px;
       background: rgba(255, 215, 0, 0.1);
       border: 1px solid rgba(255, 215, 0, 0.45);
       border-radius: 20px;
-      padding: 22px 20px;
+      padding: 24px 22px;
       margin-top: 15px;
       font-size: 1.1rem;
       color: #fff8dc;
-      box-shadow: 0 0 30px rgba(255, 215, 0, 0.25);
+      box-shadow: 0 0 35px rgba(255, 215, 0, 0.3);
       display: none;
       animation: screenFadeIn 0.6s ease;
     }
@@ -395,21 +496,36 @@
       display: block;
     }
 
-    /* ===== ФИНАЛЬНАЯ СЦЕНА ===== */
+    /* Конфетти */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      z-index: 50;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* ===== ФИНАЛ ===== */
     .final-wish {
-      max-width: 540px;
+      max-width: 560px;
       font-size: 1.15rem;
-      line-height: 1.7;
+      line-height: 1.75;
       margin-bottom: 20px;
       color: #fff;
     }
 
     .garland {
       display: flex;
-      gap: 10px;
-      font-size: 1.8rem;
+      gap: 12px;
+      font-size: 2rem;
       margin-bottom: 18px;
-      filter: drop-shadow(0 0 12px #ffd700);
+      filter: drop-shadow(0 0 14px #ffd700);
     }
 
     .garland span {
@@ -420,62 +536,93 @@
     .garland span:nth-child(3) { animation-delay: 0.6s; }
     .garland span:nth-child(4) { animation-delay: 0.9s; }
     .garland span:nth-child(5) { animation-delay: 1.2s; }
+    .garland span:nth-child(6) { animation-delay: 1.5s; }
 
     @keyframes bulbGlow {
       0% { transform: scale(0.9); opacity: 0.6; }
-      100% { transform: scale(1.15); opacity: 1; }
+      100% { transform: scale(1.18); opacity: 1; }
     }
 
     /* ===== КНОПКА МУЗЫКИ ===== */
     .music-btn {
       position: fixed;
-      top: 14px;
-      right: 14px;
-      z-index: 10;
-      width: 44px;
-      height: 44px;
+      top: 16px;
+      right: 16px;
+      z-index: 100;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       border: 1px solid rgba(255, 215, 0, 0.5);
-      background: rgba(10, 20, 40, 0.75);
+      background: rgba(10, 20, 40, 0.8);
       color: #ffd700;
-      font-size: 1.2rem;
+      font-size: 1.3rem;
       cursor: pointer;
-      box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      backdrop-filter: blur(6px);
     }
 
     .music-btn:hover {
       transform: scale(1.1);
+      box-shadow: 0 0 26px rgba(255, 215, 0, 0.7);
     }
 
-    /* ===== САЛЮТ НА JS-КАНВАСЕ В ФИНАЛЕ ===== */
+    /* ===== КАНВАС САЛЮТА ===== */
     #fireworks {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 1;
+      z-index: 3;
+    }
+
+    /* ===== КНОПКА НАВЕРХ ===== */
+    .to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      background: rgba(10, 20, 40, 0.8);
+      color: #ffd700;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+      z-index: 50;
+    }
+
+    .to-top.visible {
+      display: flex;
     }
   </style>
 </head>
 <body>
 
-  <!-- Кнопка включения/выключения нежной мелодии -->
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
   <button class="music-btn" id="musicBtn" title="Включить/выключить музыку">🎵</button>
 
-  <!-- Фоновый канвас для салюта -->
   <canvas id="fireworks"></canvas>
 
-  <!-- ================= ЭКРАН 1: ГЛАВНАЯ ================= -->
-  <section class="screen active" id="screen-home">
+  <!-- ================= ГЛАВНАЯ ================= -->
+  <section class="screen active" id="screen-home" data-progress="20">
     <div class="tree">
       <div class="tree-star">⭐</div>
       <div class="tree-layer"></div>
       <div class="tree-layer"></div>
       <div class="tree-layer"></div>
       <div class="tree-layer"></div>
+      <div class="ornament"></div>
+      <div class="ornament"></div>
       <div class="ornament"></div>
       <div class="ornament"></div>
       <div class="ornament"></div>
@@ -488,13 +635,13 @@
     <button class="btn" onclick="showScreen('screen-letter')">Открыть подарок 🎁</button>
   </section>
 
-  <!-- ================= ЭКРАН 2: ПИСЬМО ================= -->
-  <section class="screen" id="screen-letter">
+  <!-- ================= ПИСЬМО ================= -->
+  <section class="screen" id="screen-letter" data-progress="40">
     <h2>Письмо для тебя 💌</h2>
     <div class="letter-card">
       <p>Мамочка, родная моя!</p>
       <p>В этот волшебный новогодний вечер я хочу сказать тебе то, что иногда бывает трудно произнести вслух, но что я чувствую каждый день.</p>
-      <p>Спасибо тебе за твою бесконечную заботу, за теплые слова, за то, что ты всегда рядом — и в радости, и в трудные минуты. Ты — мой самый главный человек, мой дом, моя опора и мой пример.</p>
+      <p>Спасибо тебе за твою бесконечную заботу, за тёплые слова, за то, что ты всегда рядом — и в радости, и в трудные минуты. Ты — мой самый главный человек, мой дом, моя опора и мой пример.</p>
       <p>Пусть новый год принесёт тебе столько счастья, сколько ты подарила мне за всю мою жизнь. Пусть каждый твой день будет наполнен улыбками, здоровьем и спокойствием. Пусть сбываются самые заветные мечты!</p>
       <p>Я тебя очень сильно люблю. С Новым годом, мамочка!</p>
       <p class="letter-sign">Твой сын ❤️</p>
@@ -505,20 +652,26 @@
     </div>
   </section>
 
-  <!-- ================= ЭКРАН 3: 40 ПРИЧИН ================= -->
-  <section class="screen" id="screen-reasons">
-    <h2>40 причин, почему ты самая лучшая ✨</h2>
-    <div class="reasons-counter" id="reasonsCounter">Нажми на кнопку, чтобы открыть причину 1 из 40</div>
+  <!-- ================= 50 ПРИЧИН ================= -->
+  <section class="screen" id="screen-reasons" data-progress="65">
+    <h2>50 причин, почему ты самая лучшая ✨</h2>
+    <div class="reasons-counter" id="reasonsCounter">Нажми на кнопку, чтобы открыть причину 1 из 50</div>
+    <div class="reason-progress">
+      <div class="reason-progress-fill" id="reasonProgressFill"></div>
+    </div>
     <div class="reason-box" id="reasonBox">Здесь появится первая причина... 💖</div>
-    <button class="btn" id="nextReasonBtn">Открыть причину ❤️</button>
+    <div class="nav-row">
+      <button class="btn btn-small" id="nextReasonBtn">Открыть причину ❤️</button>
+      <button class="btn btn-small btn-secondary" id="randomReasonBtn">🎲 Случайная</button>
+    </div>
     <div class="nav-row">
       <button class="btn btn-secondary" onclick="showScreen('screen-letter')">← Назад</button>
       <button class="btn btn-secondary" onclick="showScreen('screen-gift')">К сюрпризу 🎁</button>
     </div>
   </section>
 
-  <!-- ================= ЭКРАН 4: КОРОБОЧКА С СЮРПРИЗОМ ================= -->
-  <section class="screen" id="screen-gift">
+  <!-- ================= КОРОБОЧКА ================= -->
+  <section class="screen" id="screen-gift" data-progress="85">
     <h2>Коробочка с сюрпризом 🎁</h2>
     <p class="subtitle">Нажми на коробочку, чтобы открыть её</p>
 
@@ -542,47 +695,74 @@
     </div>
   </section>
 
-  <!-- ================= ЭКРАН 5: ФИНАЛ ================= -->
-  <section class="screen" id="screen-final">
+  <!-- ================= ФИНАЛ ================= -->
+  <section class="screen" id="screen-final" data-progress="100">
     <div class="garland">
-      <span>🎄</span><span>✨</span><span>🎁</span><span>❄️</span><span>❤️</span>
+      <span>🎄</span><span>✨</span><span>🎁</span><span>❄️</span><span>❤️</span><span>🌟</span>
     </div>
     <h2>С Новым годом, мамочка! 🎆</h2>
     <p class="final-wish">
       Пусть этот новый год откроет перед тобой двери к счастью, здоровью и исполнению желаний. Спасибо за твою любовь, тепло и мудрость. Ты — самое лучшее, что есть в моей жизни. ❤️
     </p>
     <button class="btn" onclick="launchFinale()">Запустить салют 🎆</button>
+    <p style="margin-top:14px; opacity:0.65; font-size:0.9rem;">или нажми в любом месте экрана ✨</p>
     <div class="nav-row">
       <button class="btn btn-secondary" onclick="showScreen('screen-gift')">← Назад</button>
       <button class="btn btn-secondary" onclick="showScreen('screen-home')">В начало 🏠</button>
     </div>
   </section>
 
+  <button class="to-top" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
   <script>
-    /* ================= ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ ================= */
+    /* ================= ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ + ПРОГРЕСС ================= */
+    const progressBar = document.getElementById('progressBar');
+
     function showScreen(id) {
+      const target = document.getElementById(id);
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
+      target.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const prog = target.getAttribute('data-progress') || '20';
+      progressBar.style.width = prog + '%';
+
+      // лёгкий звук при переходе
+      playClick();
     }
 
-    /* ================= ПАДАЮЩИЙ СНЕГ ================= */
-    const snowSymbols = ['❄', '❅', '❆', '•', '✦'];
+    /* ================= СНЕГ ================= */
+    const snowSymbols = ['❄', '❅', '❆', '•', '✦', '✧'];
     function createSnowflake() {
       const flake = document.createElement('div');
       flake.className = 'snowflake';
       flake.textContent = snowSymbols[Math.floor(Math.random() * snowSymbols.length)];
       flake.style.left = Math.random() * 100 + 'vw';
-      flake.style.fontSize = (Math.random() * 1.1 + 0.5) + 'em';
-      flake.style.animationDuration = (Math.random() * 8 + 6) + 's';
-      flake.style.opacity = (Math.random() * 0.55 + 0.3);
+      flake.style.fontSize = (Math.random() * 1.3 + 0.5) + 'em';
+      const dur = (Math.random() * 9 + 6);
+      flake.style.animation = `fall ${dur}s linear infinite`;
+      flake.style.opacity = (Math.random() * 0.6 + 0.3);
       document.body.appendChild(flake);
-      setTimeout(() => flake.remove(), 15000);
+      setTimeout(() => flake.remove(), dur * 1000 + 500);
     }
-    setInterval(createSnowflake, 280);
-    for (let i = 0; i < 18; i++) setTimeout(createSnowflake, i * 150);
+    setInterval(createSnowflake, 250);
+    for (let i = 0; i < 20; i++) setTimeout(createSnowflake, i * 120);
 
-    /* ================= 40 ПРИЧИН ================= */
+    /* ================= ЛЕТЯЩИЕ ИСКРЫ ================= */
+    function createSparkle() {
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.top = Math.random() * 100 + 'vh';
+      s.style.animationDuration = (Math.random() * 6 + 4) + 's';
+      s.style.animationDelay = Math.random() * 3 + 's';
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 12000);
+    }
+    setInterval(createSparkle, 1800);
+    for (let i = 0; i < 8; i++) setTimeout(createSparkle, i * 400);
+
+    /* ================= 50 ПРИЧИН ================= */
     const reasons = [
       "Ты подарила мне жизнь и научила любить этот мир.",
       "Твоя улыбка делает любой день светлее.",
@@ -623,35 +803,82 @@
       "Твоя забота — как одеяло, в которое хочется укутаться.",
       "Ты научила меня ценить каждый момент жизни.",
       "Ты умеешь делать мир добрее просто своим присутствием.",
-      "Ты — моя самая большая гордость и любовь ❤️"
+      "Ты — моя самая большая гордость и любовь ❤️",
+      "Ты всегда знаешь, когда мне нужна поддержка, даже если я не прошу.",
+      "Ты умеешь превращать обычный вечер в настоящий праздник.",
+      "Ты научила меня мечтать и не бояться высоты.",
+      "Твоя интуиция — как компас, который всегда ведёт к правде.",
+      "Ты умеешь ждать и верить, даже когда время против нас.",
+      "Ты всегда находишь способ сделать меня счастливее.",
+      "Ты научила меня говорить «спасибо» и ценить людей.",
+      "Ты умеешь согревать душу даже в самый холодный день.",
+      "Твоя любовь — это мой самый надёжный тыл.",
+      "Ты — моя первая любовь, мой первый дом и моё навсегда ❤️"
     ];
 
     let currentReason = 0;
+    let openedReasons = JSON.parse(localStorage.getItem('openedReasons') || '[]');
+
     const reasonBox = document.getElementById('reasonBox');
     const reasonsCounter = document.getElementById('reasonsCounter');
+    const reasonProgressFill = document.getElementById('reasonProgressFill');
     const nextReasonBtn = document.getElementById('nextReasonBtn');
+    const randomReasonBtn = document.getElementById('randomReasonBtn');
+
+    function updateReasonDisplay(index, text) {
+      reasonBox.textContent = `💖 ${text}`;
+      reasonBox.classList.remove('pop');
+      void reasonBox.offsetWidth;
+      reasonBox.classList.add('pop');
+      reasonsCounter.textContent = `Открыто причин: ${openedReasons.length} из ${reasons.length}`;
+      reasonProgressFill.style.width = (openedReasons.length / reasons.length * 100) + '%';
+    }
 
     nextReasonBtn.addEventListener('click', () => {
-      if (currentReason >= reasons.length) {
+      if (openedReasons.length >= reasons.length) {
         reasonBox.textContent = "Ты — лучшая мама на свете! ❤️ Пусть эти причины напоминают тебе, как сильно я тебя люблю!";
-        reasonsCounter.textContent = "Все причины открыты ✨";
+        reasonsCounter.textContent = "Все 50 причин открыты ✨";
         nextReasonBtn.textContent = "Начать заново 🔄";
+        openedReasons = [];
+        localStorage.setItem('openedReasons', JSON.stringify([]));
         currentReason = 0;
+        reasonProgressFill.style.width = '0%';
         return;
       }
 
-      reasonBox.textContent = `💖 ${reasons[currentReason]}`;
-      reasonBox.classList.remove('pop');
-      void reasonBox.offsetWidth; // перезапуск анимации
-      reasonBox.classList.add('pop');
+      // находим следующую неоткрытую
+      while (currentReason < reasons.length && openedReasons.includes(currentReason)) {
+        currentReason++;
+      }
+      if (currentReason >= reasons.length) currentReason = 0;
 
+      if (!openedReasons.includes(currentReason)) {
+        openedReasons.push(currentReason);
+        localStorage.setItem('openedReasons', JSON.stringify(openedReasons));
+      }
+
+      updateReasonDisplay(currentReason, reasons[currentReason]);
+      playChime();
       currentReason++;
-      reasonsCounter.textContent = `Открыто причин: ${currentReason} из ${reasons.length}`;
 
-      if (currentReason === reasons.length) {
+      if (openedReasons.length === reasons.length) {
         nextReasonBtn.textContent = "Показать финал причин ✨";
       }
     });
+
+    randomReasonBtn.addEventListener('click', () => {
+      const idx = Math.floor(Math.random() * reasons.length);
+      updateReasonDisplay(idx, reasons[idx]);
+      playChime();
+    });
+
+    // восстановление прогресса при загрузке
+    if (openedReasons.length > 0) {
+      reasonsCounter.textContent = `Открыто причин: ${openedReasons.length} из ${reasons.length}`;
+      reasonProgressFill.style.width = (openedReasons.length / reasons.length * 100) + '%';
+      const last = openedReasons[openedReasons.length - 1];
+      reasonBox.textContent = `💖 ${reasons[last]}`;
+    }
 
     /* ================= КОРОБОЧКА С СЮРПРИЗОМ ================= */
     const giftWrapper = document.getElementById('giftWrapper');
@@ -665,14 +892,31 @@
 
       setTimeout(() => {
         giftBox.classList.remove('shaking');
+        giftBox.classList.add('opened');
         giftOpened = true;
-        giftBox.style.transform = 'scale(1.18) rotate(6deg)';
         surpriseMessage.classList.add('visible');
         playChime();
+        spawnConfetti();
       }, 650);
     });
 
-    /* ================= САЛЮТ В ФИНАЛЕ ================= */
+    function spawnConfetti() {
+      const colors = ['#ffd700', '#ff5c7c', '#4dd0ff', '#7dff8a', '#ff9f43', '#ff8fab', '#ffffff'];
+      for (let i = 0; i < 40; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.top = '-20px';
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        c.style.animationDelay = Math.random() * 0.5 + 's';
+        c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4000);
+      }
+    }
+
+    /* ================= САЛЮТ ================= */
     const canvas = document.getElementById('fireworks');
     const ctx = canvas.getContext('2d');
     let fireworks = [];
@@ -686,14 +930,13 @@
     resizeCanvas();
 
     function createFirework(x, y) {
-      const colors = ['#ffd700', '#ff5c7c', '#4dd0ff', '#7dff8a', '#ffffff', '#ff9f43'];
-      const count = 36;
+      const colors = ['#ffd700', '#ff5c7c', '#4dd0ff', '#7dff8a', '#ffffff', '#ff9f43', '#ff8fab'];
+      const count = 42;
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count;
         const speed = Math.random() * 4 + 2;
         fireworks.push({
-          x,
-          y,
+          x, y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           life: 1,
@@ -704,89 +947,115 @@
 
     function animateFireworks() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-
       fireworks.forEach((p, i) => {
         p.x += p.vx;
         p.y += p.vy;
         p.vy += 0.045;
         p.life -= 0.016;
-
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 2.4, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2);
         ctx.fillStyle = p.color;
         ctx.globalAlpha = Math.max(p.life, 0);
         ctx.fill();
-
         if (p.life <= 0) fireworks.splice(i, 1);
       });
-
       ctx.globalAlpha = 1;
-
-      if (fireworks.length > 0) {
-        animId = requestAnimationFrame(animateFireworks);
-      } else {
-        animId = null;
-      }
+      if (fireworks.length > 0) animId = requestAnimationFrame(animateFireworks);
+      else animId = null;
     }
 
     function launchFinale() {
       const positions = [
-        [0.5, 0.35],
-        [0.25, 0.25],
-        [0.75, 0.28],
-        [0.35, 0.5],
-        [0.65, 0.45]
+        [0.5, 0.35], [0.25, 0.25], [0.75, 0.28],
+        [0.35, 0.5], [0.65, 0.45], [0.5, 0.6]
       ];
-      positions.forEach(([rx, ry], index) => {
+      positions.forEach(([rx, ry], i) => {
         setTimeout(() => {
           createFirework(canvas.width * rx, canvas.height * ry);
           if (!animId) animateFireworks();
-        }, index * 280);
+        }, i * 260);
       });
       playChime();
     }
 
-    /* ================= ЛЁГКИЙ ЗВУК (БЕЗ ВНЕШНИХ ФАЙЛОВ) ================= */
+    // клик по экрану в финале — салют в месте клика
+    document.getElementById('screen-final').addEventListener('click', (e) => {
+      if (e.target.tagName === 'BUTTON') return;
+      createFirework(e.clientX, e.clientY);
+      if (!animId) animateFireworks();
+    });
+
+    /* ================= ЗВУКИ ================= */
     let audioCtx = null;
     let musicTimer = null;
     let musicOn = false;
 
+    function initAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+
+    function playClick() {
+      try {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = 880;
+        gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.15);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.16);
+      } catch (e) {}
+    }
+
     function playChime() {
       try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const notes = [523.25, 659.25, 783.99, 1046.5]; // до, ми, соль, до
+        initAudio();
+        const notes = [523.25, 659.25, 783.99, 1046.5];
         notes.forEach((freq, i) => {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
           osc.type = 'sine';
           osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.0001, audioCtx.currentTime + i * 0.12);
-          gain.gain.exponentialRampToValueAtTime(0.12, audioCtx.currentTime + i * 0.12 + 0.05);
-          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + i * 0.12 + 0.6);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(audioCtx.currentTime + i * 0.12);
-          osc.stop(audioCtx.currentTime + i * 0.12 + 0.65);
+          gain.gain.setValueAtTime(0.0001, audioCtx.currentTime + i * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.1, audioCtx.currentTime + i * 0.11 + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + i * 0.11 + 0.55);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + i * 0.11);
+          osc.stop(audioCtx.currentTime + i * 0.11 + 0.6);
         });
       } catch (e) {}
     }
 
-    function playSoftMelodyNote() {
+    // Jingle Bells — простая мелодия
+    const jingleBells = [
+      { f: 659.25, d: 0.4 }, { f: 659.25, d: 0.4 }, { f: 659.25, d: 0.8 },
+      { f: 659.25, d: 0.4 }, { f: 659.25, d: 0.4 }, { f: 659.25, d: 0.8 },
+      { f: 659.25, d: 0.4 }, { f: 783.99, d: 0.4 }, { f: 523.25, d: 0.6 },
+      { f: 587.33, d: 0.4 }, { f: 659.25, d: 1.2 }
+    ];
+
+    let jingleIndex = 0;
+
+    function playNextJingleNote() {
       try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const melody = [523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 440.0];
-        const freq = melody[Math.floor(Math.random() * melody.length)];
+        initAudio();
+        const note = jingleBells[jingleIndex % jingleBells.length];
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'triangle';
-        osc.frequency.value = freq;
+        osc.frequency.value = note.f;
         gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.05, audioCtx.currentTime + 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 1.2);
+        gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + note.d);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + note.d + 0.05);
+        jingleIndex++;
+        const nextDelay = note.d * 1000 + 120;
+        musicTimer = setTimeout(() => {
+          if (musicOn) playNextJingleNote();
+        }, nextDelay);
       } catch (e) {}
     }
 
@@ -795,11 +1064,19 @@
       musicOn = !musicOn;
       musicBtn.textContent = musicOn ? '🔇' : '🎵';
       if (musicOn) {
-        playSoftMelodyNote();
-        musicTimer = setInterval(playSoftMelodyNote, 1400);
+        initAudio();
+        jingleIndex = 0;
+        playNextJingleNote();
       } else {
-        clearInterval(musicTimer);
+        clearTimeout(musicTimer);
       }
+    });
+
+    /* ================= КНОПКА НАВЕРХ ================= */
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 200) toTop.classList.add('visible');
+      else toTop.classList.remove('visible');
     });
   </script>
 </body>
