@@ -1,1 +1,806 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Мамочка, ты у меня самая лучшая ❤️</title>
+  <style>
+    /* ===== БАЗОВЫЕ СТИЛИ ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at top, #1b2d52 0%, #0d172a 50%, #060b16 100%);
+      color: #fff;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    /* ===== ЗВЁЗДЫ НА ФОНЕ ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 20% 30%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 60% 70%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 80% 20%, #fff, transparent),
+        radial-gradient(2.5px 2.5px at 40% 50%, #ffd700, transparent),
+        radial-gradient(1.5px 1.5px at 90% 80%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 10% 90%, #fff, transparent),
+        radial-gradient(2px 2px at 70% 10%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 30% 80%, #ffd700, transparent);
+      background-size: 200% 200%;
+      animation: twinkle 6s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.4; }
+      100% { opacity: 1; }
+    }
+
+    /* ===== СНЕГ ===== */
+    .snowflake {
+      position: fixed;
+      top: -20px;
+      color: #fff;
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear infinite;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) translateX(0) rotate(0deg); }
+      100% { transform: translateY(110vh) translateX(40px) rotate(360deg); }
+    }
+
+    /* ===== ЭКРАНЫ / РАЗДЕЛЫ ===== */
+    .screen {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px 50px;
+      text-align: center;
+      animation: screenFadeIn 0.7s ease;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes screenFadeIn {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== ЁЛКА ===== */
+    .tree {
+      position: relative;
+      width: 180px;
+      height: 250px;
+      margin-bottom: 25px;
+    }
+
+    .tree-layer {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 65px solid transparent;
+      border-right: 65px solid transparent;
+      border-bottom: 90px solid #185c2c;
+      filter: drop-shadow(0 0 12px rgba(40, 220, 110, 0.55));
+      animation: glowTree 3s ease-in-out infinite alternate;
+    }
+
+    .tree-layer:nth-child(2) {
+      top: 15px;
+      border-left-width: 50px;
+      border-right-width: 50px;
+      border-bottom-width: 80px;
+    }
+    .tree-layer:nth-child(3) {
+      top: 75px;
+      border-left-width: 65px;
+      border-right-width: 65px;
+      border-bottom-width: 95px;
+    }
+    .tree-layer:nth-child(4) {
+      top: 145px;
+      border-left-width: 80px;
+      border-right-width: 80px;
+      border-bottom-width: 105px;
+    }
+
+    @keyframes glowTree {
+      0% { filter: drop-shadow(0 0 8px rgba(40, 220, 110, 0.4)); }
+      100% { filter: drop-shadow(0 0 22px rgba(40, 220, 110, 0.85)); }
+    }
+
+    .tree-trunk {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 35px;
+      background: linear-gradient(to right, #4a2c14, #7a4a24, #4a2c14);
+      border-radius: 3px;
+    }
+
+    .tree-star {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 28px;
+      color: #ffd700;
+      text-shadow: 0 0 15px #ffd700, 0 0 35px #ffaa00;
+      animation: starPulse 2s ease-in-out infinite alternate;
+      z-index: 3;
+    }
+
+    @keyframes starPulse {
+      0% { transform: translateX(-50%) scale(0.9); text-shadow: 0 0 10px #ffd700; }
+      100% { transform: translateX(-50%) scale(1.2); text-shadow: 0 0 25px #ffd700, 0 0 55px #ffaa00; }
+    }
+
+    /* Игрушки на ёлке */
+    .ornament {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      box-shadow: 0 0 10px currentColor;
+      animation: blinkOrn 2.5s ease-in-out infinite alternate;
+    }
+    .ornament:nth-child(6) { top: 75px; left: 40%; background: #ff4d6d; color: #ff4d6d; }
+    .ornament:nth-child(7) { top: 110px; left: 60%; background: #ffd700; color: #ffd700; animation-delay: 0.5s; }
+    .ornament:nth-child(8) { top: 155px; left: 35%; background: #4dd0ff; color: #4dd0ff; animation-delay: 1s; }
+    .ornament:nth-child(9) { top: 185px; left: 62%; background: #ff8fab; color: #ff8fab; animation-delay: 1.5s; }
+
+    @keyframes blinkOrn {
+      0% { opacity: 0.6; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* ===== ТЕКСТ И ЗАГОЛОВКИ ===== */
+    h1 {
+      font-size: clamp(1.5rem, 5vw, 2.5rem);
+      font-weight: normal;
+      line-height: 1.3;
+      background: linear-gradient(90deg, #ffd700, #fff, #ffd700);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.45));
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      font-size: clamp(1.4rem, 4.5vw, 2rem);
+      color: #ffd700;
+      text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+      margin-bottom: 20px;
+      font-weight: normal;
+    }
+
+    p.subtitle {
+      font-size: 1.1rem;
+      opacity: 0.88;
+      margin-bottom: 28px;
+      font-style: italic;
+    }
+
+    /* ===== КНОПКИ ===== */
+    .btn {
+      display: inline-block;
+      padding: 14px 34px;
+      font-size: 1.05rem;
+      font-family: 'Georgia', serif;
+      color: #0a1428;
+      background: linear-gradient(135deg, #ffd700, #ffb300);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(255, 215, 0, 0.55), 0 5px 15px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      margin: 8px 5px;
+    }
+
+    .btn:hover, .btn:active {
+      transform: scale(1.06);
+      box-shadow: 0 0 35px rgba(255, 215, 0, 0.85);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+    }
+
+    .nav-row {
+      margin-top: 25px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* ===== ПИСЬМО ===== */
+    .letter-card {
+      max-width: 560px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      border-radius: 22px;
+      padding: 26px 24px;
+      box-shadow: 0 0 35px rgba(255, 215, 0, 0.12), inset 0 0 20px rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(6px);
+      text-align: left;
+    }
+
+    .letter-card p {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      color: #f4f4f8;
+    }
+
+    .letter-sign {
+      text-align: right;
+      font-style: italic;
+      color: #ffd700;
+      margin-top: 18px;
+      font-size: 1.05rem;
+    }
+
+    /* ===== 40 ПРИЧИН ===== */
+    .reasons-counter {
+      font-size: 1rem;
+      color: #ffd700;
+      margin-bottom: 15px;
+      letter-spacing: 0.5px;
+    }
+
+    .reason-box {
+      min-height: 130px;
+      max-width: 480px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      border-radius: 20px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 0 30px rgba(255, 215, 0, 0.15);
+      font-size: 1.15rem;
+      color: #fff;
+      transition: opacity 0.3s ease;
+    }
+
+    .reason-box.pop {
+      animation: reasonPop 0.45s ease;
+    }
+
+    @keyframes reasonPop {
+      0% { transform: scale(0.9); opacity: 0.4; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ===== КОРОБОЧКА С СЮРПРИЗОМ ===== */
+    .gift-wrapper {
+      margin: 10px 0 25px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .gift-box {
+      width: 130px;
+      height: 120px;
+      margin: 0 auto;
+      position: relative;
+      transition: transform 0.3s ease;
+      filter: drop-shadow(0 0 25px rgba(255, 80, 120, 0.55));
+    }
+
+    .gift-box:hover {
+      transform: scale(1.08) rotate(-3deg);
+    }
+
+    .gift-box.shaking {
+      animation: giftShake 0.5s ease infinite;
+    }
+
+    @keyframes giftShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-7deg) scale(1.05); }
+      75% { transform: rotate(7deg) scale(1.05); }
+    }
+
+    .gift-body {
+      position: absolute;
+      bottom: 0;
+      width: 130px;
+      height: 85px;
+      background: linear-gradient(135deg, #e63956, #b81d38);
+      border-radius: 0 0 12px 12px;
+      box-shadow: inset 0 -8px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .gift-lid {
+      position: absolute;
+      top: 12px;
+      left: -6px;
+      width: 142px;
+      height: 32px;
+      background: linear-gradient(135deg, #ff5c7c, #d6284b);
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .gift-ribbon-v {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 12px;
+      width: 18px;
+      height: 108px;
+      background: linear-gradient(to right, #ffd700, #ffe98a, #ffd700);
+      border-radius: 4px;
+      z-index: 2;
+    }
+
+    .gift-bow {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 42px;
+      z-index: 3;
+      filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+    }
+
+    .surprise-message {
+      max-width: 480px;
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      border-radius: 20px;
+      padding: 22px 20px;
+      margin-top: 15px;
+      font-size: 1.1rem;
+      color: #fff8dc;
+      box-shadow: 0 0 30px rgba(255, 215, 0, 0.25);
+      display: none;
+      animation: screenFadeIn 0.6s ease;
+    }
+
+    .surprise-message.visible {
+      display: block;
+    }
+
+    /* ===== ФИНАЛЬНАЯ СЦЕНА ===== */
+    .final-wish {
+      max-width: 540px;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+
+    .garland {
+      display: flex;
+      gap: 10px;
+      font-size: 1.8rem;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 0 12px #ffd700);
+    }
+
+    .garland span {
+      animation: bulbGlow 1.6s ease-in-out infinite alternate;
+    }
+
+    .garland span:nth-child(2) { animation-delay: 0.3s; }
+    .garland span:nth-child(3) { animation-delay: 0.6s; }
+    .garland span:nth-child(4) { animation-delay: 0.9s; }
+    .garland span:nth-child(5) { animation-delay: 1.2s; }
+
+    @keyframes bulbGlow {
+      0% { transform: scale(0.9); opacity: 0.6; }
+      100% { transform: scale(1.15); opacity: 1; }
+    }
+
+    /* ===== КНОПКА МУЗЫКИ ===== */
+    .music-btn {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 10;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 215, 0, 0.5);
+      background: rgba(10, 20, 40, 0.75);
+      color: #ffd700;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* ===== САЛЮТ НА JS-КАНВАСЕ В ФИНАЛЕ ===== */
+    #fireworks {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Кнопка включения/выключения нежной мелодии -->
+  <button class="music-btn" id="musicBtn" title="Включить/выключить музыку">🎵</button>
+
+  <!-- Фоновый канвас для салюта -->
+  <canvas id="fireworks"></canvas>
+
+  <!-- ================= ЭКРАН 1: ГЛАВНАЯ ================= -->
+  <section class="screen active" id="screen-home">
+    <div class="tree">
+      <div class="tree-star">⭐</div>
+      <div class="tree-layer"></div>
+      <div class="tree-layer"></div>
+      <div class="tree-layer"></div>
+      <div class="tree-layer"></div>
+      <div class="ornament"></div>
+      <div class="ornament"></div>
+      <div class="ornament"></div>
+      <div class="ornament"></div>
+      <div class="tree-trunk"></div>
+    </div>
+
+    <h1>Мамочка, этот подарок для тебя ❤️</h1>
+    <p class="subtitle">Сделано с любовью, от твоего сына</p>
+    <button class="btn" onclick="showScreen('screen-letter')">Открыть подарок 🎁</button>
+  </section>
+
+  <!-- ================= ЭКРАН 2: ПИСЬМО ================= -->
+  <section class="screen" id="screen-letter">
+    <h2>Письмо для тебя 💌</h2>
+    <div class="letter-card">
+      <p>Мамочка, родная моя!</p>
+      <p>В этот волшебный новогодний вечер я хочу сказать тебе то, что иногда бывает трудно произнести вслух, но что я чувствую каждый день.</p>
+      <p>Спасибо тебе за твою бесконечную заботу, за теплые слова, за то, что ты всегда рядом — и в радости, и в трудные минуты. Ты — мой самый главный человек, мой дом, моя опора и мой пример.</p>
+      <p>Пусть новый год принесёт тебе столько счастья, сколько ты подарила мне за всю мою жизнь. Пусть каждый твой день будет наполнен улыбками, здоровьем и спокойствием. Пусть сбываются самые заветные мечты!</p>
+      <p>Я тебя очень сильно люблю. С Новым годом, мамочка!</p>
+      <p class="letter-sign">Твой сын ❤️</p>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="showScreen('screen-home')">← Назад</button>
+      <button class="btn" onclick="showScreen('screen-reasons')">Дальше ✨</button>
+    </div>
+  </section>
+
+  <!-- ================= ЭКРАН 3: 40 ПРИЧИН ================= -->
+  <section class="screen" id="screen-reasons">
+    <h2>40 причин, почему ты самая лучшая ✨</h2>
+    <div class="reasons-counter" id="reasonsCounter">Нажми на кнопку, чтобы открыть причину 1 из 40</div>
+    <div class="reason-box" id="reasonBox">Здесь появится первая причина... 💖</div>
+    <button class="btn" id="nextReasonBtn">Открыть причину ❤️</button>
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="showScreen('screen-letter')">← Назад</button>
+      <button class="btn btn-secondary" onclick="showScreen('screen-gift')">К сюрпризу 🎁</button>
+    </div>
+  </section>
+
+  <!-- ================= ЭКРАН 4: КОРОБОЧКА С СЮРПРИЗОМ ================= -->
+  <section class="screen" id="screen-gift">
+    <h2>Коробочка с сюрпризом 🎁</h2>
+    <p class="subtitle">Нажми на коробочку, чтобы открыть её</p>
+
+    <div class="gift-wrapper" id="giftWrapper">
+      <div class="gift-box" id="giftBox">
+        <div class="gift-bow">🎀</div>
+        <div class="gift-lid"></div>
+        <div class="gift-body"></div>
+        <div class="gift-ribbon-v"></div>
+      </div>
+    </div>
+
+    <div class="surprise-message" id="surpriseMessage">
+      🎄 <strong>Секретное послание:</strong><br><br>
+      Мамочка, ты — моё новогоднее чудо, которое со мной каждый день. Пусть этот год будет самым добрым, тёплым и счастливым в твоей жизни! Я тебя бесконечно люблю ❤️
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="showScreen('screen-reasons')">← Назад</button>
+      <button class="btn" onclick="showScreen('screen-final')">Финальный сюрприз 🎆</button>
+    </div>
+  </section>
+
+  <!-- ================= ЭКРАН 5: ФИНАЛ ================= -->
+  <section class="screen" id="screen-final">
+    <div class="garland">
+      <span>🎄</span><span>✨</span><span>🎁</span><span>❄️</span><span>❤️</span>
+    </div>
+    <h2>С Новым годом, мамочка! 🎆</h2>
+    <p class="final-wish">
+      Пусть этот новый год откроет перед тобой двери к счастью, здоровью и исполнению желаний. Спасибо за твою любовь, тепло и мудрость. Ты — самое лучшее, что есть в моей жизни. ❤️
+    </p>
+    <button class="btn" onclick="launchFinale()">Запустить салют 🎆</button>
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="showScreen('screen-gift')">← Назад</button>
+      <button class="btn btn-secondary" onclick="showScreen('screen-home')">В начало 🏠</button>
+    </div>
+  </section>
+
+  <script>
+    /* ================= ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ ================= */
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ================= ПАДАЮЩИЙ СНЕГ ================= */
+    const snowSymbols = ['❄', '❅', '❆', '•', '✦'];
+    function createSnowflake() {
+      const flake = document.createElement('div');
+      flake.className = 'snowflake';
+      flake.textContent = snowSymbols[Math.floor(Math.random() * snowSymbols.length)];
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.fontSize = (Math.random() * 1.1 + 0.5) + 'em';
+      flake.style.animationDuration = (Math.random() * 8 + 6) + 's';
+      flake.style.opacity = (Math.random() * 0.55 + 0.3);
+      document.body.appendChild(flake);
+      setTimeout(() => flake.remove(), 15000);
+    }
+    setInterval(createSnowflake, 280);
+    for (let i = 0; i < 18; i++) setTimeout(createSnowflake, i * 150);
+
+    /* ================= 40 ПРИЧИН ================= */
+    const reasons = [
+      "Ты подарила мне жизнь и научила любить этот мир.",
+      "Твоя улыбка делает любой день светлее.",
+      "Ты умеешь успокоить одним словом и объятием.",
+      "Ты всегда понимаешь меня без лишних вопросов.",
+      "Твои руки — самые тёплые и заботливые на свете.",
+      "Ты никогда не перестаёшь верить в меня.",
+      "Ты умеешь слушать так, как никто другой.",
+      "Твоя доброта вдохновляет меня быть лучше.",
+      "Ты умеешь находить радость в простых вещах.",
+      "Ты всегда поддержишь, даже если весь мир против.",
+      "Ты научила меня быть честным и добрым.",
+      "Твой смех — самый красивый звук для меня.",
+      "Ты умеешь создавать уют из ничего.",
+      "Ты всегда знаешь, что мне нужно, даже когда я молчу.",
+      "Ты терпелива и мудра со мной каждый день.",
+      "Ты умеешь лечить любые раны своей заботой.",
+      "Ты всегда рядом, когда мне страшно или грустно.",
+      "Ты научила меня не сдаваться и идти вперёд.",
+      "Ты умеешь прощать и принимать меня таким, какой я есть.",
+      "Твоя любовь — моя самая большая сила.",
+      "Ты умеешь готовить самые вкусные блюда на свете.",
+      "Ты всегда заботишься о близких больше, чем о себе.",
+      "Ты умеешь находить нужные слова в трудный момент.",
+      "Ты научила меня ценить семью и близких.",
+      "Ты умеешь радоваться мелочам и заряжать этим всех вокруг.",
+      "Ты всегда готова помочь, даже когда устала.",
+      "Ты умеешь хранить семейные традиции и тепло дома.",
+      "Ты научила меня видеть красоту в простых вещах.",
+      "Ты никогда не устаёшь любить меня — даже когда я неправ.",
+      "Твоя мудрость помогает мне принимать верные решения.",
+      "Ты умеешь создавать праздник даже в обычный день.",
+      "Ты всегда помнишь важные даты и мелочи обо мне.",
+      "Ты научила меня заботиться о других и быть отзывчивым.",
+      "Ты умеешь вселять уверенность в любых ситуациях.",
+      "Ты всегда веришь, что у меня всё получится.",
+      "Ты умеешь быть и другом, и наставником одновременно.",
+      "Твоя забота — как одеяло, в которое хочется укутаться.",
+      "Ты научила меня ценить каждый момент жизни.",
+      "Ты умеешь делать мир добрее просто своим присутствием.",
+      "Ты — моя самая большая гордость и любовь ❤️"
+    ];
+
+    let currentReason = 0;
+    const reasonBox = document.getElementById('reasonBox');
+    const reasonsCounter = document.getElementById('reasonsCounter');
+    const nextReasonBtn = document.getElementById('nextReasonBtn');
+
+    nextReasonBtn.addEventListener('click', () => {
+      if (currentReason >= reasons.length) {
+        reasonBox.textContent = "Ты — лучшая мама на свете! ❤️ Пусть эти причины напоминают тебе, как сильно я тебя люблю!";
+        reasonsCounter.textContent = "Все причины открыты ✨";
+        nextReasonBtn.textContent = "Начать заново 🔄";
+        currentReason = 0;
+        return;
+      }
+
+      reasonBox.textContent = `💖 ${reasons[currentReason]}`;
+      reasonBox.classList.remove('pop');
+      void reasonBox.offsetWidth; // перезапуск анимации
+      reasonBox.classList.add('pop');
+
+      currentReason++;
+      reasonsCounter.textContent = `Открыто причин: ${currentReason} из ${reasons.length}`;
+
+      if (currentReason === reasons.length) {
+        nextReasonBtn.textContent = "Показать финал причин ✨";
+      }
+    });
+
+    /* ================= КОРОБОЧКА С СЮРПРИЗОМ ================= */
+    const giftWrapper = document.getElementById('giftWrapper');
+    const giftBox = document.getElementById('giftBox');
+    const surpriseMessage = document.getElementById('surpriseMessage');
+    let giftOpened = false;
+
+    giftWrapper.addEventListener('click', () => {
+      if (giftOpened) return;
+      giftBox.classList.add('shaking');
+
+      setTimeout(() => {
+        giftBox.classList.remove('shaking');
+        giftOpened = true;
+        giftBox.style.transform = 'scale(1.18) rotate(6deg)';
+        surpriseMessage.classList.add('visible');
+        playChime();
+      }, 650);
+    });
+
+    /* ================= САЛЮТ В ФИНАЛЕ ================= */
+    const canvas = document.getElementById('fireworks');
+    const ctx = canvas.getContext('2d');
+    let fireworks = [];
+    let animId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function createFirework(x, y) {
+      const colors = ['#ffd700', '#ff5c7c', '#4dd0ff', '#7dff8a', '#ffffff', '#ff9f43'];
+      const count = 36;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count;
+        const speed = Math.random() * 4 + 2;
+        fireworks.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+
+    function animateFireworks() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      fireworks.forEach((p, i) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.045;
+        p.life -= 0.016;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.4, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = Math.max(p.life, 0);
+        ctx.fill();
+
+        if (p.life <= 0) fireworks.splice(i, 1);
+      });
+
+      ctx.globalAlpha = 1;
+
+      if (fireworks.length > 0) {
+        animId = requestAnimationFrame(animateFireworks);
+      } else {
+        animId = null;
+      }
+    }
+
+    function launchFinale() {
+      const positions = [
+        [0.5, 0.35],
+        [0.25, 0.25],
+        [0.75, 0.28],
+        [0.35, 0.5],
+        [0.65, 0.45]
+      ];
+      positions.forEach(([rx, ry], index) => {
+        setTimeout(() => {
+          createFirework(canvas.width * rx, canvas.height * ry);
+          if (!animId) animateFireworks();
+        }, index * 280);
+      });
+      playChime();
+    }
+
+    /* ================= ЛЁГКИЙ ЗВУК (БЕЗ ВНЕШНИХ ФАЙЛОВ) ================= */
+    let audioCtx = null;
+    let musicTimer = null;
+    let musicOn = false;
+
+    function playChime() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = [523.25, 659.25, 783.99, 1046.5]; // до, ми, соль, до
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.0001, audioCtx.currentTime + i * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.12, audioCtx.currentTime + i * 0.12 + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + i * 0.12 + 0.6);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + i * 0.12);
+          osc.stop(audioCtx.currentTime + i * 0.12 + 0.65);
+        });
+      } catch (e) {}
+    }
+
+    function playSoftMelodyNote() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const melody = [523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 440.0];
+        const freq = melody[Math.floor(Math.random() * melody.length)];
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.05, audioCtx.currentTime + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 1.2);
+      } catch (e) {}
+    }
+
+    const musicBtn = document.getElementById('musicBtn');
+    musicBtn.addEventListener('click', () => {
+      musicOn = !musicOn;
+      musicBtn.textContent = musicOn ? '🔇' : '🎵';
+      if (musicOn) {
+        playSoftMelodyNote();
+        musicTimer = setInterval(playSoftMelodyNote, 1400);
+      } else {
+        clearInterval(musicTimer);
+      }
+    });
+  </script>
+</body>
+</html>
